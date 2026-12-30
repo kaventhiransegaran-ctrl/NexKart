@@ -21,3 +21,22 @@ class CartItem(db.Model):
     product = db.relationship(
         'Product', backref=db.backref('cart_items', cascade='all, delete-orphan')
     )
+
+
+class Order(db.Model):
+    __tablename__ = 'orders'  # "order" is a reserved word in SQL
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False)  # link to User once login is ready
+    total = db.Column(db.Float, nullable=False)
+    created_at = db.Column(db.DateTime, server_default=db.func.now())
+
+    items = db.relationship('OrderItem', backref='order')
+
+
+class OrderItem(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    order_id = db.Column(db.Integer, db.ForeignKey('orders.id'), nullable=False)
+    product_id = db.Column(db.Integer, nullable=False)
+    product_name = db.Column(db.String(100), nullable=False)
+    unit_price = db.Column(db.Float, nullable=False)
+    quantity = db.Column(db.Integer, nullable=False)

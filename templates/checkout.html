@@ -13,6 +13,9 @@
     {% endfor %}
 
     <h3>Total: RM{{ '%.2f' | format(total) }}</h3>
+        <form method="POST" action="{{ url_for('checkout.confirm') }}">
+        <button type="submit">Confirm Order</button>
+    </form>
 
     <a href="{{ url_for('cart.view_cart') }}">Back to cart</a>
 </body>

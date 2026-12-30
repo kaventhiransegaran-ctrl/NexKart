@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexKart - Order Placed</title>
+</head>
+<body>
+    <h1>Thank you! Order #{{ order.id }} is confirmed.</h1>
+
+    {% for item in order.items %}
+        <p>{{ item.product_name }} x {{ item.quantity }}:
+           RM{{ '%.2f' | format(item.unit_price * item.quantity) }}</p>
+    {% endfor %}
+
+    <h3>Total: RM{{ '%.2f' | format(order.total) }}</h3>
+
+    <a href="{{ url_for('cart.view_cart') }}">Back to cart</a>
+</body>
+</html>
