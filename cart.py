@@ -52,3 +52,22 @@ def remove_from_cart(item_id):
     db.session.commit()
 
     return redirect(url_for('cart.view_cart'))
+
+
+@cart.route('/cart/update/<int:item_id>', methods=['POST'])
+def update_cart(item_id):
+    item = CartItem.query.filter_by(
+        id=item_id, user_id=current_user_id()
+    ).first_or_404()
+    quantity = request.form.get('quantity', 0, type=int)
+
+    if quantity < 1:
+        flash('Enter a quantity of at least 1.')
+    elif quantity > item.product.stock:
+        flash(f'Only {item.product.stock} in stock.')
+    else:
+        item.quantity = quantity
+        db.session.commit()
+        flash('Quantity updated.')
+
+    return redirect(url_for('cart.view_cart'))
