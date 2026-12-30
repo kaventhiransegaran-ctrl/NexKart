@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NexKart - Cart</title>
+</head>
+<body>
+    <h1>Your Cart</h1>
+
+    {% for message in get_flashed_messages() %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+    {% for item in items %}
+        <p>{{ item.product.name }} x {{ item.quantity }}:
+           RM{{ '%.2f' | format(item.product.price * item.quantity) }}</p>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endfor %}
+
+    <h3>Total: RM{{ '%.2f' | format(total) }}</h3>
+
+    <!-- Temporary test form: adds product 1 -->
+    <form method="POST" action="{{ url_for('cart.add_to_cart', product_id=1) }}">
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Add product 1</button>
+    </form>
+</body>
+</html>
