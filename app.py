@@ -3,6 +3,7 @@ from flask import Flask
 from models import db
 from routes import main
 from cart import cart
+from checkout import checkout
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'dev-only-change-later'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///database.db'
@@ -15,5 +16,6 @@ with app.app_context():
 
 app.register_blueprint(main)
 app.register_blueprint(cart)
+app.register_blueprint(checkout)
 if __name__ == '__main__':
     app.run(debug=True)
