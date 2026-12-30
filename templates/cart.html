@@ -14,7 +14,10 @@
     {% for item in items %}
         <p>{{ item.product.name }} x {{ item.quantity }}:
            RM{{ '%.2f' | format(item.product.price * item.quantity) }}</p>
-    {% else %}
+                   <form method="POST" action="{{ url_for('cart.remove_from_cart', item_id=item.id) }}">
+            <button type="submit">Remove</button>
+        </form>
+       {% else %}
         <p>Your cart is empty.</p>
     {% endfor %}
 

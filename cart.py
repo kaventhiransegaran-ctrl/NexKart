@@ -40,3 +40,15 @@ def add_to_cart(product_id):
         flash(f'{product.name} added to cart.')
 
     return redirect(url_for('cart.view_cart'))
+
+
+@cart.route('/cart/remove/<int:item_id>', methods=['POST'])
+def remove_from_cart(item_id):
+    item = CartItem.query.filter_by(
+        id=item_id, user_id=current_user_id()
+    ).first_or_404()
+
+    db.session.delete(item)
+    db.session.commit()
+
+    return redirect(url_for('cart.view_cart'))
